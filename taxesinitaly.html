@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Taxes in Italy – Help for Foreigners</title>
+  <meta name="description" content="One‑page contact to request a free reply on IMU, TARI and basic property paperwork in Italy." />
+  <meta property="og:title" content="Taxes in Italy – Help for Foreigners" />
+  <meta property="og:description" content="Get a free reply. Clear help on IMU & TARI." />
+  <meta property="og:type" content="website" />
+  <meta name="color-scheme" content="light" />
+
+  <style>
+    :root{
+      --bg:#fdfdfd;--panel:#ffffff;--fg:#1e293b;--muted:#64748b;--accent:#06b6d4;--accent-2:#0ea5e9;--ok:#16a34a;--err:#dc2626;--focus:#f59e0b;--border:#e2e8f0
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;background:var(--bg);color:var(--fg);
+      font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility
+    }
+    .wrap{max-width:820px;margin:0 auto;padding:40px 20px 70px}
+
+    header{text-align:center;margin-bottom:28px}
+    .brand h1{font-size:26px;margin:0;font-weight:700;color:var(--accent)}
+
+    .hero{text-align:center;margin:10px 0 28px}
+    .hero h2{font-size:34px;font-weight:700;margin:0 0 10px;line-height:1.25;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+    .hero p{color:var(--muted);margin:0;font-size:18px}
+
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.06);margin-bottom:24px}
+
+    .problem-form{display:flex;flex-direction:column;gap:14px}
+    .problem-form textarea{
+      width:100%;min-height:160px;padding:16px 18px;border-radius:14px;border:2px solid var(--border);
+      font-size:18px;line-height:1.5;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif
+    }
+    .problem-form input{
+      width:100%;padding:16px 18px;border-radius:14px;border:2px solid var(--border);
+      font-size:17px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif
+    }
+    .problem-form textarea:focus,.problem-form input:focus{border-color:var(--focus);box-shadow:0 0 0 3px rgba(245,158,11,.25)}
+    .problem-form button{
+      padding:16px 26px;border-radius:14px;border:none;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      color:#fff;font-weight:700;font-size:17px;cursor:pointer;transition:.2s;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif
+    }
+    .problem-form button:hover{transform:translateY(-2px)}
+
+    .success{color:var(--ok);font-weight:600;text-align:center}
+    .error{color:var(--err);font-weight:600;text-align:center}
+
+    footer{text-align:center;margin-top:30px;font-size:14px;color:var(--muted)}
+    footer a{color:var(--accent)}
+
+    ::placeholder{
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      font-size:18px;font-weight:600;color:#94a3b8
+    }
+
+    /* Mobile tweaks */
+    @media (max-width:560px){
+      body{font-size:16px}
+      .wrap{padding:28px 14px 56px}
+      .problem-form button{width:100%}
+      .brand h1{font-size:22px}
+      .hero h2{font-size:28px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#" aria-label="Home">
+        <h1>Taxes in Italy – Help for Foreigners</h1>
+      </a>
+    </header>
+
+    <section class="hero">
+      <h2>Get help with IMU & TARI in Italy</h2>
+      <p>Describe your problem and leave your email to get a free reply.</p>
+    </section>
+
+    <!-- PROBLEM BOX WITH FORM -->
+    <section class="card">
+      <form id="problemForm" class="problem-form" novalidate>
+        <!-- Hidden helpers for better inbox organization & spam control -->
+        <input type="hidden" name="_subject" value="New Taxes in Italy request" />
+        <input type="hidden" name="_autoresponse" value="Your request has been received. We will reply within 48 hours. Thank you for contacting Taxes in Italy – Help for Foreigners." />
+        <input type="hidden" name="_replyto" value="{{email}}" />
+        <input type="hidden" name="_autoresponse_subject" value="Confirmation – Taxes in Italy request" />
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-5000px;opacity:0" aria-hidden="true" />
+        <input type="hidden" id="pageURL" name="page" value="" />
+
+        <textarea id="userProblem" name="problem" placeholder="Write your problem here..." required></textarea>
+        <input id="userEmail" type="email" name="email" placeholder="you@example.com" required />
+
+        <!-- GDPR consent -->
+        <label class="small"><input id="consent" name="consent" type="checkbox" required /> I agree to the processing of my personal data to receive a reply. <a href="#" id="openPrivacy" aria-controls="privacyModal" aria-expanded="false">Privacy Policy</a></label>
+
+        <button id="sendProblem" type="submit">Get free reply</button>
+        <p class="hint">No tracking cookies. We only use your data to answer your request.</p>
+        <p id="problemMsg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- DETAILS BOX -->
+    <section class="card">
+      <h3 style="margin-top:0">What we help with</h3>
+      <ul>
+        <li>Understanding IMU & TARI basics</li>
+        <li>How to read a visura catastale (cadastre extract)</li>
+        <li>How to find foglio / particella / subalterno</li>
+        <li>How to fill in an F24 correctly</li>
+        <li>Common deadlines and where to check them</li>
+      </ul>
+      <p style="margin-top:10px">No legalese. Plain English guidance for foreigners living or investing in Italy.</p>
+    </section>
+
+    <p class="hint">Prefer WhatsApp or email? <a id="whatsapp" href="#" target="_blank" rel="noopener">Chat here</a> · <a id="mailto" href="mailto:contact@yourdomain.com">Write us</a></p>
+
+    <footer>
+      <p>© <span id="year"></span> Taxes in Italy – Help for Foreigners · <a href="#" id="footerPrivacy">Privacy</a></p>
+    </footer>
+
+    <!-- Privacy modal -->
+    <div id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.45);padding:16px;z-index:50">
+      <div style="background:#fff;color:#0f172a;max-width:760px;width:100%;border-radius:14px;border:1px solid #e2e8f0;box-shadow:0 20px 50px rgba(0,0,0,.15)">
+        <div style="padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center">
+          <h3 id="privacyTitle" style="margin:0;font-size:20px;font-weight:700">Privacy Policy (GDPR)</h3>
+          <button id="closePrivacy" aria-label="Close" style="background:transparent;border:0;font-size:20px;cursor:pointer;padding:6px 10px">×</button>
+        </div>
+        <div style="padding:2px 18px 18px">
+          <p><strong>Data Controller:</strong> Taxes in Italy – Help for Foreigners (contact: <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a>).</p>
+          <p><strong>What we collect:</strong> the information you provide in the form (email and your message), plus technical metadata (page URL).</p>
+          <p><strong>Purpose:</strong> to read your request and send you a reply.</p>
+          <p><strong>Legal basis:</strong> your consent (art. 6(1)(a) GDPR). You can withdraw consent at any time by writing to us.</p>
+          <p><strong>Storage:</strong> messages are stored in our email inbox and/or Formspree dashboard for up to 12 months, then deleted unless needed to follow up.</p>
+          <p><strong>Sharing:</strong> we use Formspree as a processor to deliver the message. No marketing or profiling. No tracking cookies.</p>
+          <p><strong>Your rights:</strong> access, rectification, erasure, restriction, portability, and objection. Write to <a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a>.</p>
+          <p class="small" style="color:#475569">This is a short notice for the landing page. For any question about privacy, contact us by email.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear()
+
+    const form = document.getElementById('problemForm')
+    const problemMsg = document.getElementById('problemMsg')
+    const endpoint = 'https://formspree.io/f/mpwyqldv' // your live Formspree endpoint
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault()
+      problemMsg.textContent = ''
+      if(!form.reportValidity()) return
+
+      const fd = new FormData(form)
+      // attach page url for context
+      fd.set('page', window.location.href)
+      try{
+        const res = await fetch(endpoint, { method:'POST', headers:{'Accept':'application/json'}, body:fd })
+        if(res.ok){
+          problemMsg.textContent = 'Thank you! Check your inbox soon.'
+          problemMsg.className = 'success'
+          form.reset()
+        }else{
+          problemMsg.textContent = 'Problem sending. Try again or email us.'
+          problemMsg.className = 'error'
+        }
+      }catch(err){
+        problemMsg.textContent = 'Network error. Try again later.'
+        problemMsg.className = 'error'
+      }
+    })
+
+    const wa = document.getElementById('whatsapp')
+    const PHONE = 'REPLACE_WITH_INTL_NUMBER'
+    wa.href = `https://wa.me/${PHONE}`
+    document.getElementById('footerPrivacy').addEventListener('click', (e)=>{ e.preventDefault(); openPrivacy() })
+    document.getElementById('openPrivacy').addEventListener('click', (e)=>{ e.preventDefault(); openPrivacy() })
+
+    const modal = document.getElementById('privacyModal')
+    const closeBtn = document.getElementById('closePrivacy')
+    function openPrivacy(){ modal.style.display='flex'; document.getElementById('openPrivacy')?.setAttribute('aria-expanded','true') }
+    function closePrivacy(){ modal.style.display='none'; document.getElementById('openPrivacy')?.setAttribute('aria-expanded','false') }
+    closeBtn.addEventListener('click', closePrivacy)
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) closePrivacy() })
+  </script>
+</body>
+</html>
